@@ -2,6 +2,7 @@ from flask import Flask, jsonify, request
 from conexion import ConexionDB  
 import hashlib
 from flask_cors import CORS
+import os
 
 app = Flask(__name__)
 CORS(app, resources={
@@ -18,10 +19,11 @@ app.config['MYSQL_PASSWORD'] = 'beIZGmKlBJIdpnhYTTxkVLAFEaUUDgmZ'
 app.config['MYSQL_DB'] = 'VENTAS'
 
 db = ConexionDB(
-    app.config['MYSQL_HOST'],
-    app.config['MYSQL_USER'],
-    app.config['MYSQL_PASSWORD'],
-    app.config['MYSQL_DB']
+    os.environ['MYSQLHOST'],
+    os.environ['MYSQLUSER'],
+    os.environ['MYSQLPASSWORD'],
+    os.environ['MYSQLDATABASE'],
+    port=int(os.environ['MYSQLPORT'])
 )
 
 @app.route('/')
