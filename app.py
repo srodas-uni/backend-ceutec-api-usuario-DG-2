@@ -13,11 +13,6 @@ CORS(app, resources={
     }
 })
 
-app.config['MYSQL_HOST'] = 'altaria.proxy.rlwy.net'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'beIZGmKlBJIdpnhYTTxkVLAFEaUUDgmZ'
-app.config['MYSQL_DB'] = 'VENTAS'
-
 db = ConexionDB(
     os.environ['MYSQLHOST'],
     os.environ['MYSQLUSER'],
